@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-green-100 to-blue-100 min-h-screen p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold text-center text-green-800 mb-8">🐾 Animal Gallery 🐾</h1>
+        
+        <div id="animals" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <script>
+        const animals = [
+            {
+                name: "Lion",
+                emoji: "🦁",
+                info: "The lion is known as the king of the jungle. Lions live in groups called prides and are found mainly in Africa. Male lions have impressive manes.",
+                sound: ""
+            },
+            {
+                name: "Elephant",
+                emoji: "🐘",
+                info: "Elephants are the largest land animals. They have excellent memory and are highly intelligent. They use their trunks for breathing, smelling, and grabbing objects.",
+                sound: "https://cdn.pixabay.com/audio/2022/03/10/audio_24ee68b3cc.mp3"
+            },
+            {
+                name: "Dog",
+                emoji: "🐕",
+                info: "Dogs are loyal companions and have been domesticated for thousands of years. They come in many breeds and are known for their sense of smell and hearing.",
+                sound: "https://cdn.pixabay.com/audio/2023/06/07/audio_1f9f6267fe.mp3"
+            },
+            {
+                name: "Cat",
+                emoji: "🐈",
+                info: "Cats are independent and agile pets. They are excellent hunters and spend much of their day sleeping. Cats can rotate their ears 180 degrees.",
+                sound: "https://cdn.pixabay.com/audio/2023/11/02/audio_f16663ec4e.mp3"
+            },
+            {
+                name: "Cow",
+                emoji: "🐄",
+                info: "Cows are domesticated animals that provide milk, meat, and leather. They are social animals and have best friends within their herd.",
+                sound: "https://cdn.pixabay.com/audio/2022/03/24/audio_04197c0ff7.mp3"
+            },
+            {
+                name: "Rooster",
+                emoji: "🐓",
+                info: "Roosters are male chickens known for their loud crowing at dawn. They protect their flock and have beautiful colorful feathers.",
+                sound: "https://cdn.pixabay.com/audio/2022/03/10/audio_23a58da4ec.mp3"
+            }
+        ];
+
+        function playAnimalSound(soundUrl) {
+            const audio = new Audio(soundUrl);
+            audio.play();
+        }
+
+        function createAnimalCard(animal) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-lg shadow-lg p-6 transform transition hover:scale-105 hover:shadow-xl';
+            
+            card.innerHTML = `
+                <div class="text-center">
+                    <div class="text-7xl mb-4">${animal.emoji}</div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-3">${animal.name}</h2>
+                    <p class="text-gray-600 text-sm mb-4 text-left">${animal.info}</p>
+                    <button class="sound-btn bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-full transition transform active:scale-95">
+                        🔊 Play Sound
+                    </button>
+                </div>
+            `;
+            
+            const soundBtn = card.querySelector('.sound-btn');
+            soundBtn.addEventListener('click', () => {
+                playAnimalSound(animal.sound);
+            });
+            
+            return card;
+        }
+
+        const container = document.getElementById('animals');
+        animals.forEach(animal => {
+            container.appendChild(createAnimalCard(animal));
+        });
+    </script>
+</body>
+</html>
